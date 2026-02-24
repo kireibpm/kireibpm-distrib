@@ -1,4 +1,4 @@
-FROM eclipse-temurin:17-jre-alpine
+FROM amazoncorretto:17-alpine
 
 LABEL maintainer="KireiBPM Runtime team"
 
@@ -33,6 +33,8 @@ ENV BONITA_URL ${BONITA_URL:-${BASE_URL}/${BONITA_VERSION}/bundle-tomcat-${BONIT
 ## Must copy files first because the bundle is either taken from url or from local /opt/files if present
 RUN mkdir /opt/files
 COPY files /opt/files
+
+RUN chmod +x /opt/files/startup.sh
 
 RUN if [ -f "/opt/files/KireiBPMCommunity-${BRANDING_VERSION}.zip" ]; then echo "File already present in /opt/files"; else curl -fsSL ${BONITA_URL} -o /opt/files/KireiBPMCommunity-${BRANDING_VERSION}.zip \
   && echo "$BONITA_SHA256 */opt/files/$ZIP_FILE" | sha256sum -c - ; fi \
@@ -85,6 +87,6 @@ COPY templates /opt/templates
 EXPOSE 8080 9000
 
 # command to run when the container starts
-ENTRYPOINT ["/__cacert_entrypoint.sh", "/opt/files/startup.sh"]
+ENTRYPOINT ["/opt/files/startup.sh"]
 CMD ["/opt/bonita/server/bin/catalina.sh","run"]
 
