@@ -10,7 +10,7 @@ KireiBPM docker images
 ## Build TAG version
 
 ```
-docker build -t kireibpm/bonita:<VERSION> .
+docker build -t kireibpm/kirei:<VERSION> .
 ```
 
 

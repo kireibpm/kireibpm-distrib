@@ -37,4 +37,4 @@ export GOSS_WAIT_OPTS="-r 60s -s 2s > /dev/null"
 
 export GOSSFILE=goss_community.yaml
 goss -g goss_main.yaml render > goss.yaml && ${DGOSS_CMD} \
-kireibpm/bonita:${BONITA_VERSION}
+kireibpm/kirei:${BONITA_VERSION}

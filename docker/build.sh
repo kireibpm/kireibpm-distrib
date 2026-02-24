@@ -16,7 +16,7 @@ exit_with_usage() {
   echo ""
   echo "Options:"
   echo "  -a docker_build_args_file  file to read docker build arguments from"
-  echo "  -t tag_name                tag the using using this name - by default kireibpm/bonita:VERSION"
+  echo "  -t tag_name                tag the using using this name - by default kireibpm/kirei:VERSION"
   echo "  -c                         use Docker cache while building image - by default build is performed with '--no-cache=true'"
   echo ""
   echo "Examples:"
@@ -106,7 +106,7 @@ if [ -n "$TAG_NAME" ]; then
   IMAGE_NAME_AND_BONITA_VERSION="$TAG_NAME"
   ALL_TAGS="-t $TAG_NAME"
 else
-  IMAGE_NAME_AND_BONITA_VERSION="kireibpm/bonita:${BONITA_VERSION}"
+  IMAGE_NAME_AND_BONITA_VERSION="kireibpm/kirei:${BONITA_VERSION}"
   ALL_TAGS="-t ${IMAGE_NAME_AND_BONITA_VERSION}"
 fi
 echo ". Building image <${IMAGE_NAME_AND_BONITA_VERSION}>"
