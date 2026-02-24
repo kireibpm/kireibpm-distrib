@@ -1,6 +1,6 @@
 FROM eclipse-temurin:17-jre-alpine
 
-LABEL maintainer="Bonitasoft Runtime team <rd.engine@bonitasoft.com>"
+LABEL maintainer="KireiBPM Runtime team"
 
 # Execute instructions less likely to change first
 

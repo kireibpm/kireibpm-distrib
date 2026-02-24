@@ -5,14 +5,14 @@
     <artifactId>bonita-runtime-bom</artifactId>
     <version>10.1.0</version>
 
-    <name>Bonita Runtime BOM (Bill of Materials)</name>
+    <name>KireiBPM Runtime BOM (Bill of Materials)</name>
     <packaging>pom</packaging>
 
     <description>Bill of Materials of the Bonita Runtime component</description>
-    <url>https://community.bonitasoft.com/</url>
+    <url>https://github.com/kireibpm/kireibpm-distrib</url>
     <organization>
-        <name>Bonitasoft S.A.</name>
-        <url>https://community.bonitasoft.com/</url>
+        <name>KireiBPM</name>
+        <url>https://github.com/kireibpm</url>
     </organization>
     <licenses>
         <license>
@@ -23,16 +23,16 @@
     </licenses>
     <developers>
         <developer>
-            <id>bonita-engine-team</id>
-            <name>The Bonita Engine Development Team</name>
-            <organization>Bonitasoft S.A.</organization>
-            <organizationUrl>http://community.bonitasoft.com/</organizationUrl>
+            <id>kireibpm</id>
+            <name>KireiBPM</name>
+            <organization>KireiBPM</organization>
+            <organizationUrl>https://github.com/kireibpm</organizationUrl>
         </developer>
     </developers>
     <scm>
-        <connection>scm:git:http://github.com/bonitasoft/bonita-distrib.git</connection>
-        <developerConnection>scm:git:git@github.com:bonitasoft/bonita-distrib.git</developerConnection>
-        <url>http://github.com/bonitasoft/bonita-distrib</url>
+        <connection>scm:git:git@github.com:kireibpm/kireibpm-distrib.git</connection>
+        <developerConnection>scm:git:git@github.com:kireibpm/kireibpm-distrib.git</developerConnection>
+        <url>https://github.com/kireibpm/kireibpm-distrib</url>
     </scm>
 
     <dependencyManagement>

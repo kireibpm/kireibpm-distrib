@@ -7,9 +7,9 @@
     <version>10.1.0</version>
     <packaging>pom</packaging>
 
-    <name>Bonita Community Distrib</name>
-    <description>This project generates the Bonita Runtime bundles for the Community edition.</description>
-    <url>https://www.bonitasoft.com</url>
+    <name>KireiBPM Community Distrib</name>
+    <description>This project generates the KireiBPM Runtime bundles for the Community edition.</description>
+    <url>https://github.com/kireibpm/kireibpm-distrib</url>
     <licenses>
         <license>
             <name>LGPL-v2.1</name>
@@ -18,11 +18,10 @@
     </licenses>
     <developers>
         <developer>
-            <id>bonitasoft</id>
-            <name>Bonitasoft</name>
-            <email>rd.user@bonitasoft.com</email>
-            <organization>Bonitasoft</organization>
-            <organizationUrl>https://www.bonitasoft.com</organizationUrl>
+            <id>kireibpm</id>
+            <name>KireiBPM</name>
+            <organization>KireiBPM</organization>
+            <organizationUrl>https://github.com/kireibpm</organizationUrl>
         </developer>
     </developers>
 
@@ -34,9 +33,9 @@
     </modules>
 
     <scm child.scm.connection.inherit.append.path="false" child.scm.developerConnection.inherit.append.path="false" child.scm.url.inherit.append.path="false">
-        <connection>scm:git:git://github.com/bonitasoft/bonita-distrib.git</connection>
-        <developerConnection>scm:git:ssh://github.com:bonitasoft/bonita-distrib.git</developerConnection>
-        <url>https://github.com/bonitasoft/bonita-distrib</url>
+        <connection>scm:git:git@github.com:kireibpm/kireibpm-distrib.git</connection>
+        <developerConnection>scm:git:git@github.com:kireibpm/kireibpm-distrib.git</developerConnection>
+        <url>https://github.com/kireibpm/kireibpm-distrib</url>
     </scm>
 
     <properties>

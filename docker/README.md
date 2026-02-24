@@ -1,4 +1,4 @@
-Bonitasoft docker images
+KireiBPM docker images
 =========================
 
 ## Build SNAPSHOT version
@@ -10,7 +10,7 @@ Bonitasoft docker images
 ## Build TAG version
 
 ```
-docker build -t bonitasoft/bonita:<VERSION> .
+docker build -t kireibpm/bonita:<VERSION> .
 ```
 
 
