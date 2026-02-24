@@ -2,7 +2,7 @@
          child.project.url.inherit.append.path="false">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.bonitasoft.distrib</groupId>
+    <groupId>org.kireibpm.distrib</groupId>
     <artifactId>bonita-distrib</artifactId>
     <version>10.1.0</version>
     <packaging>pom</packaging>

@@ -19,5 +19,5 @@ target/
 # node and npm
 node
 node_modules/
-/docker/files/BonitaCommunity-*.zip
+/docker/files/KireiBPMCommunity-*.zip
 /docker/bonita_*.tar.gz

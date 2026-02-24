@@ -83,17 +83,17 @@ fi
 BUILD_ARGS="$BUILD_ARGS $*"
 
 # Remove any pre-existing zip file:
-rm -f ./files/BonitaCommunity-*.zip
-cp ../tomcat/target/BonitaCommunity-*.zip files/
+rm -f ./files/KireiBPMCommunity-*.zip
+cp ../tomcat/target/KireiBPMCommunity-*.zip files/
 if [[ "$BUILD_ARGS" != *"BONITA_VERSION="* ]]; then
   BONITA_VERSION=$(head -10 ../pom.xml | grep "<version>" | sed -e 's/.*<version>//g' -e 's/<\/version>.*//g')
   BRANDING_VERSION=$(cat ../pom.xml | grep "<branding.version>" | sed -e 's/.*<branding.version>//g' -e 's/<\/branding.version>.*//g')
   echo "Detected in pom file BONITA_VERSION=${BONITA_VERSION}"
   echo "Detected in pom file BRANDING_VERSION=${BRANDING_VERSION}"
   # Check if we build a docker image from a local tomcat build:
-  if ls ../tomcat/target/BonitaCommunity-*.zip 1> /dev/null 2>&1; then
+  if ls ../tomcat/target/KireiBPMCommunity-*.zip 1> /dev/null 2>&1; then
     echo "Building from local tomcat: sending SHA256 and BONITA_VERSION as extra parameters"
-    BONITA_SHA256=$(sha256sum ./files/BonitaCommunity-*.zip | cut -d' ' -f1)
+    BONITA_SHA256=$(sha256sum ./files/KireiBPMCommunity-*.zip | cut -d' ' -f1)
     BUILD_ARGS="${BUILD_ARGS} --build-arg BONITA_VERSION=${BONITA_VERSION}"
     BUILD_ARGS="${BUILD_ARGS} --build-arg BONITA_SHA256=${BONITA_SHA256}"
     BUILD_ARGS="${BUILD_ARGS} --build-arg BRANDING_VERSION=${BRANDING_VERSION}"

@@ -1,7 +1,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>org.bonitasoft.distrib</groupId>
+        <groupId>org.kireibpm.distrib</groupId>
         <artifactId>bonita-distrib</artifactId>
         <version>10.1.0</version>
     </parent>
@@ -12,7 +12,7 @@
         prepackaged along with the KireiBPM Community edition.</description>
 
     <properties>
-        <zipName>BonitaCommunity-${branding.version}</zipName>
+        <zipName>KireiBPMCommunity-${branding.version}</zipName>
         <bundle.dir>${project.build.directory}/${zipName}</bundle.dir>
     </properties>
 
@@ -31,7 +31,7 @@
                         <configuration>
                             <artifactItems>
                                 <artifactItem>
-                                    <groupId>org.bonitasoft.distrib.tomcat</groupId>
+                                    <groupId>org.kireibpm.distrib.tomcat</groupId>
                                     <artifactId>tomcat-distrib-for-bonita</artifactId>
                                     <version>${project.version}</version>
                                     <type>zip</type>
@@ -69,7 +69,7 @@
                         <configuration>
                             <artifactItems>
                                 <artifactItem>
-                                    <groupId>org.bonitasoft.distrib</groupId>
+                                    <groupId>org.kireibpm.distrib</groupId>
                                     <artifactId>bonita-war</artifactId>
                                     <version>${project.version}</version>
                                     <type>war</type>

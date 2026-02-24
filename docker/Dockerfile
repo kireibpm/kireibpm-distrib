@@ -26,20 +26,20 @@ ARG BONITA_URL
 ENV BONITA_VERSION ${BONITA_VERSION:-9.0.0}
 ENV BRANDING_VERSION ${BRANDING_VERSION:-2023.2-u0}
 ENV BONITA_SHA256 ${BONITA_SHA256:-c37be3ca64a07810609c97f75c47acb7fea2d29bafff181b447987514b53d140}
-ENV ZIP_FILE BonitaCommunity-${BRANDING_VERSION}.zip
-ENV BASE_URL ${BASE_URL:-https://search.maven.org/remotecontent?filepath=org/bonitasoft/distrib/bundle-tomcat}
+ENV ZIP_FILE KireiBPMCommunity-${BRANDING_VERSION}.zip
+ENV BASE_URL ${BASE_URL:-https://search.maven.org/remotecontent?filepath=org/kireibpm/distrib/bundle-tomcat}
 ENV BONITA_URL ${BONITA_URL:-${BASE_URL}/${BONITA_VERSION}/bundle-tomcat-${BONITA_VERSION}.zip}
 
 ## Must copy files first because the bundle is either taken from url or from local /opt/files if present
 RUN mkdir /opt/files
 COPY files /opt/files
 
-RUN if [ -f "/opt/files/BonitaCommunity-${BRANDING_VERSION}.zip" ]; then echo "File already present in /opt/files"; else curl -fsSL ${BONITA_URL} -o /opt/files/BonitaCommunity-${BRANDING_VERSION}.zip \
+RUN if [ -f "/opt/files/KireiBPMCommunity-${BRANDING_VERSION}.zip" ]; then echo "File already present in /opt/files"; else curl -fsSL ${BONITA_URL} -o /opt/files/KireiBPMCommunity-${BRANDING_VERSION}.zip \
   && echo "$BONITA_SHA256 */opt/files/$ZIP_FILE" | sha256sum -c - ; fi \
-  && unzip -q /opt/files/BonitaCommunity-${BRANDING_VERSION}.zip -d /opt/bonita/ \
-  && mv /opt/bonita/BonitaCommunity-${BRANDING_VERSION}/* /opt/bonita \
-  && rmdir /opt/bonita/BonitaCommunity-${BRANDING_VERSION} \
-  && rm -f /opt/files/BonitaCommunity-${BRANDING_VERSION}.zip \
+  && unzip -q /opt/files/KireiBPMCommunity-${BRANDING_VERSION}.zip -d /opt/bonita/ \
+  && mv /opt/bonita/KireiBPMCommunity-${BRANDING_VERSION}/* /opt/bonita \
+  && rmdir /opt/bonita/KireiBPMCommunity-${BRANDING_VERSION} \
+  && rm -f /opt/files/KireiBPMCommunity-${BRANDING_VERSION}.zip \
   && mkdir -p /opt/bonita/conf/logs/ \
   && mkdir -p /opt/bonita/logs/ \
   && mv /opt/files/log4j2/log4j2-appenders.xml /opt/bonita/conf/logs/ \

@@ -7,8 +7,8 @@
         <dependencySet>
             <outputDirectory>bonita</outputDirectory>
             <includes>
-                <include>org.bonitasoft.distrib.tomcat:tomcat-jta</include>
-                <include>org.bonitasoft.distrib.tomcat:tomcat-bonita-extensions</include>
+                <include>org.kireibpm.distrib.tomcat:tomcat-jta</include>
+                <include>org.kireibpm.distrib.tomcat:tomcat-bonita-extensions</include>
                 <include>com.h2database:h2</include>
             </includes>
             <useTransitiveDependencies>true</useTransitiveDependencies>
