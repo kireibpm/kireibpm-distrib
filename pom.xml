@@ -59,7 +59,7 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>org.bonitasoft.engine</groupId>
+                <groupId>org.kireibpm.engine</groupId>
                 <artifactId>bonita-engine</artifactId>
                 <version>${bonita.engine.version}</version>
                 <type>pom</type>

@@ -45,10 +45,14 @@
                     <groupId>jakarta.transaction</groupId>
                     <artifactId>jakarta.transaction-api</artifactId>
                 </exclusion>
+                <exclusion>
+                    <groupId>org.bonitasoft.engine</groupId>
+                    <artifactId>bonita-common</artifactId>
+                </exclusion>
             </exclusions>
         </dependency>
         <dependency>
-            <groupId>org.bonitasoft.engine</groupId>
+            <groupId>org.kireibpm.engine</groupId>
             <artifactId>bonita-server</artifactId>
             <version>${bonita.engine.version}</version>
             <exclusions>
