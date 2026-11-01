@@ -22,7 +22,7 @@
     <dependencies>
         <!-- TODO review dependency order between console and engine as this could change dependencies resolution -->
         <dependency>
-            <groupId>org.bonitasoft.console</groupId>
+            <groupId>org.kireibpm.console</groupId>
             <artifactId>bonita-web-server</artifactId>
             <version>${bonita.web.version}</version>
             <type>jar</type>
@@ -144,7 +144,7 @@
                                     <outputDirectory>${folder_frontend_web_resources}</outputDirectory>
                                 </artifactItem>
                                 <artifactItem>
-                                    <groupId>org.bonitasoft.console</groupId>
+                                    <groupId>org.kireibpm.console</groupId>
                                     <artifactId>bonita-web-server</artifactId>
                                     <version>${bonita.web.version}</version>
                                     <type>zip</type>
@@ -164,7 +164,7 @@
                             <artifactItems>
                                 <!-- add the VERSION file at root folder of the WAR: -->
                                 <artifactItem>
-                                    <groupId>org.bonitasoft.console</groupId>
+                                    <groupId>org.kireibpm.console</groupId>
                                     <artifactId>bonita-web-server</artifactId>
                                     <version>${bonita.web.version}</version>
                                     <type>jar</type>
@@ -373,6 +373,31 @@
                                     <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/bonitasoft/web/page/final</outputDirectory>
                                 </artifactItem>
                             </artifactItems>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>verify-kireibpm-web-server-namespace</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <loadfile property="web.server.web.xml"
+                                          srcFile="${project.build.directory}/${project.build.finalName}/WEB-INF/web.xml" />
+                                <condition property="web.server.namespace.migrated">
+                                    <contains string="${web.server.web.xml}"
+                                              substring="org.kireibpm.engine.api.internal.servlet.HttpAPIServlet" />
+                                </condition>
+                                <fail unless="web.server.namespace.migrated"
+                                      message="Packaged web-server web.xml does not contain the migrated KireiBPM API servlet." />
+                            </target>
                         </configuration>
                     </execution>
                 </executions>
