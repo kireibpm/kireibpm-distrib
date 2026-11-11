@@ -283,7 +283,7 @@
                                     <overWrite>true</overWrite>
                                 </artifactItem>
                             </artifactItems>
-                            <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/bonitasoft/web/page/final</outputDirectory>
+                            <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/kireibpm/web/page/final</outputDirectory>
                         </configuration>
                     </execution>
                     <execution>
@@ -328,12 +328,13 @@
                                     <version>${bonita.web.version}</version>
                                     <type>zip</type>
                                     <classifier>application</classifier>
+                                    <overWrite>true</overWrite>
                                     <includes>pages/*</includes>
                                     <fileMappers>
                                         <org.codehaus.plexus.components.io.filemappers.FlattenFileMapper />
                                     </fileMappers>
                                     <!-- all the pages of this app are final (cannot be removed / modified) -->
-                                    <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/bonitasoft/web/page/final</outputDirectory>
+                                    <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/kireibpm/web/page/final</outputDirectory>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.bonitasoft.web.application</groupId>
@@ -341,12 +342,13 @@
                                     <version>${bonita.web.version}</version>
                                     <type>zip</type>
                                     <classifier>application</classifier>
+                                    <overWrite>true</overWrite>
                                     <includes>pages/*</includes>
                                     <fileMappers>
                                         <org.codehaus.plexus.components.io.filemappers.FlattenFileMapper />
                                     </fileMappers>
                                     <!-- all the pages of this app cannot be removed but can be modified -->
-                                    <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/bonitasoft/web/page/editonly</outputDirectory>
+                                    <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/kireibpm/web/page/editonly</outputDirectory>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.bonitasoft.web.application</groupId>
@@ -354,11 +356,12 @@
                                     <version>${bonita.web.version}</version>
                                     <type>zip</type>
                                     <classifier>application</classifier>
+                                    <overWrite>true</overWrite>
                                     <includes>pages/*</includes>
                                     <fileMappers>
                                         <org.codehaus.plexus.components.io.filemappers.FlattenFileMapper />
                                     </fileMappers>
-                                    <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/bonitasoft/web/page</outputDirectory>
+                                    <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/kireibpm/web/page</outputDirectory>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>org.bonitasoft.web.application</groupId>
@@ -366,11 +369,12 @@
                                     <version>${bonita.web.version}</version>
                                     <type>zip</type>
                                     <classifier>application</classifier>
+                                    <overWrite>true</overWrite>
                                     <includes>pages/*</includes>
                                     <fileMappers>
                                         <org.codehaus.plexus.components.io.filemappers.FlattenFileMapper />
                                     </fileMappers>
-                                    <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/bonitasoft/web/page/final</outputDirectory>
+                                    <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/kireibpm/web/page</outputDirectory>
                                 </artifactItem>
                             </artifactItems>
                         </configuration>
@@ -391,6 +395,8 @@
                             <target>
                                 <delete dir="${folder_frontend_web_resources}/WEB-INF/classes/org/bonitasoft/web/application" />
                                 <delete dir="${project.build.directory}/${project.build.finalName}/WEB-INF/classes/org/bonitasoft/web/application" />
+                                <delete dir="${folder_frontend_web_resources}/WEB-INF/classes/org/bonitasoft/web/page" />
+                                <delete dir="${project.build.directory}/${project.build.finalName}/WEB-INF/classes/org/bonitasoft/web/page" />
                             </target>
                         </configuration>
                     </execution>
@@ -431,6 +437,28 @@
                                 </condition>
                                 <fail unless="web.server.application.descriptors.present"
                                       message="Packaged WAR must contain all four default application descriptors in KireiBPM paths and none in legacy Bonita paths." />
+                                <condition property="web.server.default.pages.present">
+                                    <and>
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/page/final/task-autogenerated-form-${project.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/page/final/process-autogenerated-form-${project.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/page/final/form-case-overview-${project.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/page/final/layout-bonita-${project.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/page/final/bonita-theme-${project.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/page/final/page-application-home-${project.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/page/final/page-platform-maintenance-${bonita.web.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/page/editonly/page-application-directory-${bonita.web.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/page/editonly/page-error-404-${bonita.web.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/page/page-user-task-list-${bonita.web.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/page/page-admin-task-list-${bonita.web.version}.zip" />
+                                        <resourcecount when="equal" count="0">
+                                            <fileset dir="${project.build.directory}/verify-war/WEB-INF/classes/org/bonitasoft/web/page"
+                                                     includes="**/*.zip"
+                                                     erroronmissingdir="false" />
+                                        </resourcecount>
+                                    </and>
+                                </condition>
+                                <fail unless="web.server.default.pages.present"
+                                      message="Packaged WAR must contain default page ZIPs in KireiBPM paths and no page ZIPs in legacy Bonita paths." />
                             </target>
                         </configuration>
                     </execution>
