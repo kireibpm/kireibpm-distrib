@@ -200,7 +200,7 @@
                                 </artifactItem>
                             </artifactItems>
                             <stripClassifier>true</stripClassifier>
-                            <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/bonitasoft/web/application/final</outputDirectory>
+                            <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/kireibpm/web/application/final</outputDirectory>
                         </configuration>
                     </execution>
                     <execution>
@@ -212,60 +212,6 @@
                         <configuration>
                             <artifactItems>
                                 <!-- Applications descriptors -->
-                                <artifactItem>
-                                    <groupId>org.bonitasoft.web.application</groupId>
-                                    <artifactId>bonita-admin-application</artifactId>
-                                    <version>${bonita.web.version}</version>
-                                    <classifier>descriptor</classifier>
-                                    <type>zip</type>
-                                </artifactItem>
-                                <artifactItem>
-                                    <groupId>org.bonitasoft.web.application</groupId>
-                                    <artifactId>bonita-user-application</artifactId>
-                                    <version>${bonita.web.version}</version>
-                                    <classifier>descriptor</classifier>
-                                    <type>zip</type>
-                                </artifactItem>
-                            </artifactItems>
-                            <stripClassifier>true</stripClassifier>
-                            <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/bonitasoft/web/application</outputDirectory>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>get-kireibpm-final-applications</id>
-                        <phase>prepare-package</phase>
-                        <goals>
-                            <goal>copy</goal>
-                        </goals>
-                        <configuration>
-                            <artifactItems>
-                                <artifactItem>
-                                    <groupId>org.bonitasoft.web.application</groupId>
-                                    <artifactId>bonita-application-directory</artifactId>
-                                    <version>${bonita.web.version}</version>
-                                    <classifier>descriptor</classifier>
-                                    <type>zip</type>
-                                </artifactItem>
-                                <artifactItem>
-                                    <groupId>org.bonitasoft.web.application</groupId>
-                                    <artifactId>bonita-super-admin-application</artifactId>
-                                    <version>${bonita.web.version}</version>
-                                    <classifier>descriptor</classifier>
-                                    <type>zip</type>
-                                </artifactItem>
-                            </artifactItems>
-                            <stripClassifier>true</stripClassifier>
-                            <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/kireibpm/web/application/final</outputDirectory>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>get-kireibpm-modifiable-applications</id>
-                        <phase>prepare-package</phase>
-                        <goals>
-                            <goal>copy</goal>
-                        </goals>
-                        <configuration>
-                            <artifactItems>
                                 <artifactItem>
                                     <groupId>org.bonitasoft.web.application</groupId>
                                     <artifactId>bonita-admin-application</artifactId>
@@ -436,6 +382,19 @@
                 <artifactId>maven-antrun-plugin</artifactId>
                 <executions>
                     <execution>
+                        <id>remove-legacy-default-application-descriptors</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <delete dir="${folder_frontend_web_resources}/WEB-INF/classes/org/bonitasoft/web/application" />
+                                <delete dir="${project.build.directory}/${project.build.finalName}/WEB-INF/classes/org/bonitasoft/web/application" />
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
                         <id>verify-kireibpm-web-server-namespace</id>
                         <phase>verify</phase>
                         <goals>
@@ -456,18 +415,22 @@
                                        dest="${project.build.directory}/verify-war" />
                                 <condition property="web.server.application.descriptors.present">
                                     <and>
-                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/bonitasoft/web/application/final/bonita-application-directory-${bonita.web.version}.zip" />
-                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/bonitasoft/web/application/final/bonita-super-admin-application-${bonita.web.version}.zip" />
-                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/bonitasoft/web/application/bonita-admin-application-${bonita.web.version}.zip" />
-                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/bonitasoft/web/application/bonita-user-application-${bonita.web.version}.zip" />
                                         <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/application/final/bonita-application-directory-${bonita.web.version}.zip" />
                                         <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/application/final/bonita-super-admin-application-${bonita.web.version}.zip" />
                                         <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/application/bonita-admin-application-${bonita.web.version}.zip" />
                                         <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/application/bonita-user-application-${bonita.web.version}.zip" />
+                                        <not>
+                                            <or>
+                                                <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/bonitasoft/web/application/final/bonita-application-directory-${bonita.web.version}.zip" />
+                                                <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/bonitasoft/web/application/final/bonita-super-admin-application-${bonita.web.version}.zip" />
+                                                <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/bonitasoft/web/application/bonita-admin-application-${bonita.web.version}.zip" />
+                                                <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/bonitasoft/web/application/bonita-user-application-${bonita.web.version}.zip" />
+                                            </or>
+                                        </not>
                                     </and>
                                 </condition>
                                 <fail unless="web.server.application.descriptors.present"
-                                      message="Packaged WAR must contain all four default application descriptors in both legacy and KireiBPM paths." />
+                                      message="Packaged WAR must contain all four default application descriptors in KireiBPM paths and none in legacy Bonita paths." />
                             </target>
                         </configuration>
                     </execution>
