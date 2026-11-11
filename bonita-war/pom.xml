@@ -232,6 +232,60 @@
                         </configuration>
                     </execution>
                     <execution>
+                        <id>get-kireibpm-final-applications</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>copy</goal>
+                        </goals>
+                        <configuration>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>org.bonitasoft.web.application</groupId>
+                                    <artifactId>bonita-application-directory</artifactId>
+                                    <version>${bonita.web.version}</version>
+                                    <classifier>descriptor</classifier>
+                                    <type>zip</type>
+                                </artifactItem>
+                                <artifactItem>
+                                    <groupId>org.bonitasoft.web.application</groupId>
+                                    <artifactId>bonita-super-admin-application</artifactId>
+                                    <version>${bonita.web.version}</version>
+                                    <classifier>descriptor</classifier>
+                                    <type>zip</type>
+                                </artifactItem>
+                            </artifactItems>
+                            <stripClassifier>true</stripClassifier>
+                            <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/kireibpm/web/application/final</outputDirectory>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>get-kireibpm-modifiable-applications</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>copy</goal>
+                        </goals>
+                        <configuration>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>org.bonitasoft.web.application</groupId>
+                                    <artifactId>bonita-admin-application</artifactId>
+                                    <version>${bonita.web.version}</version>
+                                    <classifier>descriptor</classifier>
+                                    <type>zip</type>
+                                </artifactItem>
+                                <artifactItem>
+                                    <groupId>org.bonitasoft.web.application</groupId>
+                                    <artifactId>bonita-user-application</artifactId>
+                                    <version>${bonita.web.version}</version>
+                                    <classifier>descriptor</classifier>
+                                    <type>zip</type>
+                                </artifactItem>
+                            </artifactItems>
+                            <stripClassifier>true</stripClassifier>
+                            <outputDirectory>${folder_frontend_web_resources}/WEB-INF/classes/org/kireibpm/web/application</outputDirectory>
+                        </configuration>
+                    </execution>
+                    <execution>
                         <id>get-bonita-provided-resources</id>
                         <phase>prepare-package</phase>
                         <goals>
@@ -397,6 +451,23 @@
                                 </condition>
                                 <fail unless="web.server.namespace.migrated"
                                       message="Packaged web-server web.xml does not contain the migrated KireiBPM API servlet." />
+                                <delete dir="${project.build.directory}/verify-war" />
+                                <unzip src="${project.build.directory}/${project.build.finalName}.war"
+                                       dest="${project.build.directory}/verify-war" />
+                                <condition property="web.server.application.descriptors.present">
+                                    <and>
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/bonitasoft/web/application/final/bonita-application-directory-${bonita.web.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/bonitasoft/web/application/final/bonita-super-admin-application-${bonita.web.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/bonitasoft/web/application/bonita-admin-application-${bonita.web.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/bonitasoft/web/application/bonita-user-application-${bonita.web.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/application/final/bonita-application-directory-${bonita.web.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/application/final/bonita-super-admin-application-${bonita.web.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/application/bonita-admin-application-${bonita.web.version}.zip" />
+                                        <available file="${project.build.directory}/verify-war/WEB-INF/classes/org/kireibpm/web/application/bonita-user-application-${bonita.web.version}.zip" />
+                                    </and>
+                                </condition>
+                                <fail unless="web.server.application.descriptors.present"
+                                      message="Packaged WAR must contain all four default application descriptors in both legacy and KireiBPM paths." />
                             </target>
                         </configuration>
                     </execution>
