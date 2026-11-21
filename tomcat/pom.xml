@@ -93,6 +93,8 @@
                 </goals>
                 <configuration>
                     <target name="Prepare the Tomcat bundle">
+                        <delete file="${bundle.dir}/server/webapps/bonita/WEB-INF/classes/org/kireibpm/web/page/layout-bonita-${project.version}.zip" />
+                        <delete file="${bundle.dir}/server/webapps/bonita/WEB-INF/classes/org/kireibpm/web/page/bonita-theme-${project.version}.zip" />
                         <chmod perm="ugo+x">
                             <fileset dir="${bundle.dir}">
                                 <include name="*.sh" />
