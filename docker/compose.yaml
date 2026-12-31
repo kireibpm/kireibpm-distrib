@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:12.6
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      DB_PASS: ${DB_PASS:?Set DB_PASS}
+      BIZ_DB_PASS: ${BIZ_DB_PASS:?Set BIZ_DB_PASS}
+    command: ["postgres", "-c", "max_prepared_transactions=100"]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-postgres.sh:/docker-entrypoint-initdb.d/init-kireibpm.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 20s
+
+  kireibpm:
+    image: ghcr.io/kireibpm/kireibpm:2024.2a
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      DB_VENDOR: postgres
+      DB_HOST: postgres
+      DB_NAME: bonitadb
+      DB_USER: bonitauser
+      DB_PASS: ${DB_PASS:?Set DB_PASS}
+      BIZ_DB_NAME: businessdb
+      BIZ_DB_USER: businessuser
+      BIZ_DB_PASS: ${BIZ_DB_PASS:?Set BIZ_DB_PASS}
+      BONITA_RUNTIME_ADMIN_USERNAME: install
+      BONITA_RUNTIME_ADMIN_PASSWORD: ${RUNTIME_ADMIN_PASSWORD:?Set RUNTIME_ADMIN_PASSWORD}
+      PLATFORM_LOGIN: platformAdmin
+      PLATFORM_PASSWORD: ${PLATFORM_PASSWORD:?Set PLATFORM_PASSWORD}
+
+volumes:
+  postgres-data:
